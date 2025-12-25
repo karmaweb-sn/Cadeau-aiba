@@ -1,0 +1,203 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins", sans-serif;
+}
+
+body{
+  background:#ffe6f1;
+  color:#4a3b4e;
+  overflow-x:hidden;
+}
+
+/* 🎀 Header */
+.hero{
+  text-align:center;
+  padding:40px 20px;
+  background:linear-gradient(135deg,#ffb5d8,#ffcfe8);
+  border-bottom:3px solid #ff9ac3;
+}
+.hero h1{
+  font-size:2.4rem;
+  color:#a5005b;
+}
+.hero span{
+  color:#e30070;
+}
+.sub{
+  margin-top:10px;
+  font-size:1.1rem;
+}
+
+.hero-photo {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-photo img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  background: #ffe6f1; /* couleur douce autour si la photo n’est pas entière */
+  border-radius: 50%;
+  border: 4px solid #e30070;
+  box-shadow: 0 0 15px rgba(255,105,180,0.4);
+}
+
+.slideshow-container {
+  width: 90%;          /* prend presque toute la largeur */
+  max-width: 500px;    /* limite pour grands écrans */
+  margin: 30px auto;
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255,105,180,0.25);
+}
+
+.slideshow-container img {
+  width: 100%;          /* s’adapte à la largeur du conteneur */
+  height: auto;         /* garde les proportions */
+  max-height: 300px;    /* limite pour voir le visage */
+  object-fit: contain;   /* important : visage visible */
+  background: #ffe6f1;   /* couleur douce autour si la photo n’occupe pas tout */
+  border-radius: 15px;
+}
+
+/* 🌐 Responsive : Téléphone */
+@media (max-width: 480px) {
+  .slideshow-container {
+    max-width: 95%;
+  }
+  .slideshow-container img {
+    max-height: 220px;  /* hauteur adaptée aux petits écrans */
+  }
+}
+
+/* 🌐 Responsive : Tablette */
+@media (min-width: 481px) and (max-width: 991px) {
+  .slideshow-container {
+    max-width: 80%;
+  }
+  .slideshow-container img {
+    max-height: 280px;
+  }
+}
+
+/* 🎂 Message */
+.message{
+  padding:50px 25px;
+  text-align:center;
+}
+.message h2{
+  font-size:2rem;
+  color:#c6006e;
+  margin-bottom:20px;
+}
+.message p{
+  font-size:1.1rem;
+  line-height:1.7rem;
+}
+
+/* 🌸 animations */
+.fade{
+  animation-name:fade;
+  animation-duration:1.5s;
+}
+@keyframes fade{
+  from{opacity:.4}
+  to{opacity:1}
+}
+
+#confetti-canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:10;
+}
+
+.balloons{
+  position:fixed;
+  top:-150px;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  pointer-events:none;
+  z-index:5;
+}
+.balloon{
+  width:60px;
+  height:80px;
+  border-radius:50%;
+  animation: fall 6s infinite linear;
+}
+.pink{ background:#ff99c8; animation-delay:0s; }
+.rose{ background:#ff70a6; animation-delay:2s; }
+.pastel{ background:#ffbfd8; animation-delay:4s; }
+
+@keyframes fall{
+  0%{ transform:translateY(-150px); opacity:1; }
+  100%{ transform:translateY(120vh); opacity:0; }
+}
+
+/* 📱 Smartphones */
+@media (max-width: 480px) {
+  body {
+    font-size: 15px;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .sub {
+    font-size: 1rem;
+  }
+
+  .message h2 {
+    font-size: 1.7rem;
+  }
+
+  .message p {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+
+  .slideshow-container {
+    max-width: 95%;
+  }
+}
+
+/* 📲 Tablettes */
+@media (min-width: 481px) and (max-width: 991px) {
+  body {
+    font-size: 17px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .sub {
+    font-size: 1.1rem;
+  }
+
+  .message h2 {
+    font-size: 2rem;
+  }
+
+  .message p {
+    font-size: 1.1rem;
+    width: 90%;
+    margin: auto;
+  }
+
+  .slideshow-container {
+    max-width: 80%;
+  }
+}
